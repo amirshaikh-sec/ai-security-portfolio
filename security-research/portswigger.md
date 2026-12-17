@@ -1,12 +1,6 @@
-# Day 11 — LLM Red Teaming: Recon and Attack Surface Mapping
+# PortSwigger labs and attack surface mapping
 
-## What I learned
-
-Today I started Phase 2 of my roadmap: **LLM Red Teaming**.
-
-The first thing I learned was that red teaming should be systematic. I should not just keep trying random prompts and hope something breaks.
-
-The workflow I want to follow is:
+I start by listing what the assistant can read and which actions it can take. That gives me a specific question to test for each trust boundary.
 
 `Recon → Attack Surface → Trust Boundary → Hypothesis → Test → Exploit → Impact → Defense → Retest`
 
@@ -87,9 +81,6 @@ The main defenses I noted were:
 
 ## Key takeaway
 
-My biggest takeaway from today was:
-
 > Before trying to break an AI system, I need to understand what the system can actually do.
 
 ---
-

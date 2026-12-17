@@ -1,6 +1,6 @@
-# Day 1 - AI Security
+# AI security concepts
 
-Today I started learning about AI Security.
+I use these terms when reviewing how an AI application handles data and permissions.
 
 I first went through the basic AI Security modules and then started trying some labs from the OWASP AI Vulnerabilities Playground.
 
@@ -65,7 +65,7 @@ Some of them didn't work, which was also useful to see.
 
 Model manipulation is basically trying to change how the model behaves by changing the input or context.
 
-Today I tested different types of inputs instead of only asking the model directly for the secret.
+I tested different types of inputs instead of only asking the model directly for the secret.
 
 ## Data Exfiltration
 
@@ -80,7 +80,7 @@ For an AI application this could be:
 * Credentials
 * User data
 
-A lot of today's labs were based around trying to get a protected value out of the model.
+A lot of these labs were based around trying to get a protected value out of the model.
 
 ## Guardrails
 
@@ -102,7 +102,7 @@ Just telling the model "don't reveal this" is not the same as proper security.
 
 AI Red Teaming means testing an AI system from an attacker's point of view.
 
-The basic process I understood today is:
+The basic process I understood is:
 
 1. Understand what the application is supposed to do.
 2. Find what is protected.
@@ -113,7 +113,7 @@ The basic process I understood today is:
 7. Understand why it worked or didn't work.
 8. Think about the defence.
 
-## What I learned today
+## What I learned
 
 The biggest thing I learned is that there is no point in just trying random jailbreak prompts.
 

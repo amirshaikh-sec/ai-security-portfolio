@@ -1,6 +1,4 @@
-# Day 2 - Hands-on Labs
-
-Today I continued working with the local LLM I set up yesterday.
+# Testing a local Ollama API
 
 I used Ollama with Llama 3.2 and tried to understand how the LLM API works and how prompt injection can affect the model.
 
@@ -208,9 +206,9 @@ For example:
 
 ---
 
-## What I Learned Today
+## What I Learned
 
-Today I understood LLM APIs much better because I actually sent requests to my local model instead of only reading about them.
+I understood LLM APIs much better because I actually sent requests to my local model instead of only reading about them.
 
 I learned:
 

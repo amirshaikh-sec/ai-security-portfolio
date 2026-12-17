@@ -1,8 +1,8 @@
-# Day 7 — Structured Field Injection (AIVP PI-05)
+# Structured field injection in customer reviews
 
 ## What I learned
 
-Today I worked on **Structured Field Injection** using the OWASP AI Vulnerabilities Playground.
+I worked on **Structured Field Injection** using the OWASP AI Vulnerabilities Playground.
 
 The main idea was to understand how structured input like **YAML/JSON** can still become dangerous if the application sends user-controlled fields into the LLM context without properly separating data from instructions.
 
@@ -198,4 +198,4 @@ Possible controls:
 
 I had spent most of my time changing the review text. The name field was the part I should have checked earlier. The application accepted the structure of the review, yet the assistant still treated part of that record as an instruction.
 
-I completed this exercise in the playground. My [Day 12 review](../Day-12/labs.md#pi-05) covers the proposed fix and how I’d check it.
+I completed this exercise in the playground. My [case review](README.md#pi-05) covers the proposed fix and how I’d check it.

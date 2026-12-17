@@ -1,6 +1,6 @@
-# Day 03 — Hands-on Labs
+# Tokenization, context and temperature
 
-Today I did hands-on experiments related to tokenization, context and temperature using online tools and my local Llama 3.2 model through Ollama.
+I did hands-on experiments related to tokenization, context and temperature using online tools and my local Llama 3.2 model through Ollama.
 
 ## 1. Tokenization Experiment
 
@@ -75,9 +75,9 @@ When testing an attack, I should not assume that one successful response is enou
 
 ---
 
-## Day 03 Security Takeaway
+## Security implications
 
-Today's experiments helped me understand:
+These experiments helped me understand:
 
 * Text is converted into tokens.
 * The model works with context.
@@ -85,6 +85,6 @@ Today's experiments helped me understand:
 * Temperature can affect output variation.
 * Security testing should check whether behaviour is reproducible.
 
-The main flow I learned today was:
+The main flow I learned was:
 
 `Input → Tokens → Context → LLM Inference → Output`

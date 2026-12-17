@@ -1,8 +1,8 @@
-# Day 6 — Authorization, BOLA & BFLA
+# Object and function access examples
 
 ## What I learned
 
-Today I focused on authorization.
+I focused on authorization.
 
 One thing that became clear to me was:
 
@@ -124,7 +124,7 @@ So AI does not replace normal authorization.
 
 ## My takeaway
 
-Today I understood that a request can look completely valid, but still be unauthorized.
+I understood that a request can look completely valid, but still be unauthorized.
 
 The backend should always independently enforce:
 

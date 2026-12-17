@@ -1,6 +1,6 @@
-# Day 04 — Transformer and Attention
+# Transformers and attention
 
-Today I learned the basic idea of Transformers and Attention and connected them with AI Security.
+I learned the basic idea of Transformers and Attention and connected them with AI Security.
 
 ## 1. Transformer
 
@@ -115,7 +115,7 @@ If a malicious document is retrieved by a RAG system and added to the model's co
 
 ## What I Need To Remember
 
-The main points from Day 4 are:
+The main points from this exercise are:
 
 1. Transformer = architecture used by modern LLMs.
 2. Attention = mechanism for processing relationships between tokens/context.

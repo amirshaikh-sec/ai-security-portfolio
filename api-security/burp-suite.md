@@ -1,10 +1,10 @@
-# Day 5 — API Security & Burp Suite
+# Inspecting HTTP traffic with Burp Suite
 
 ## What I learned
 
-Today I focused on how APIs work and how I can inspect their requests and responses using Burp Suite.
+I focused on how APIs work and how I can inspect their requests and responses using Burp Suite.
 
-Before this, I mostly looked at an application from the UI side. Today I started looking at what is actually happening in the background.
+Before this, I mostly looked at an application from the UI side. I started looking at what is actually happening in the background.
 
 ### Basic API flow I understood
 
@@ -65,7 +65,7 @@ I started asking:
 
 > “What happens if I change it?”
 
-This became the base for the authorization testing I did on Day 6.
+This became the base for the authorization testing I did.
 
 ## What I learned from the practical work
 
@@ -76,4 +76,4 @@ This became the base for the authorization testing I did on Day 6.
 
 ## My takeaway
 
-The biggest thing I learned today was that **I should understand the request first and then think about how it can be abused.**
+The biggest thing I learned was that **I should understand the request first and then think about how it can be abused.**

@@ -1,6 +1,8 @@
-# Day 03 — LLM Fundamentals
+# How language models generate text
 
-Today I learned some basic concepts that are important for understanding how LLMs work and how they can be tested from a security perspective.
+[Portfolio](../README.md) · [AI security concepts](ai-security.md) · [Attention](attention.md) · [Model experiments](../model-behavior/)
+
+I learned some basic concepts that are important for understanding how LLMs work and how they can be tested from a security perspective.
 
 ## 1. Tokenization
 
@@ -70,7 +72,7 @@ Answer
 
 From a security perspective, this becomes important because malicious or manipulated documents can potentially enter the retrieved context.
 
-I will study RAG security in much more detail later in the roadmap.
+I’m interested in how retrieval changes which documents the model can access.
 
 ## 5. Inference
 
@@ -97,7 +99,7 @@ From a security testing perspective, reproducibility matters. If an attack works
 
 ## Main Security Takeaway
 
-The important connection from today's topics is:
+The important connection from these topics is:
 
 Attacker-controlled input
 ↓

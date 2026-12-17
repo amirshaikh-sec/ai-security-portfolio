@@ -1,4 +1,4 @@
-# Day 7 — LLM API Security
+# LLM APIs and excessive agency
 
 ## Objective
 
@@ -322,7 +322,7 @@ These must be analyzed separately.
 
 ---
 
-# 9. Day 7 Security Thinking
+# 9. Security considerations
 
 The main mental model developed:
 
@@ -385,7 +385,7 @@ What happens if the model is manipulated?
 
 ---
 
-## Day 7 Result
+## Summary
 
 ✅ LLM API flow
 ✅ Attack-surface mapping

@@ -1,4 +1,6 @@
-# Day 6 — Authorization, BOLA & BFLA
+# Authorization testing
+
+[Portfolio](../README.md) · [Access examples](examples.md) · [Tool permissions](../agent-security/tool-permissions.md)
 
 ## Objective
 
@@ -320,7 +322,7 @@ The root authorization flaw is still BOLA.
 
 ---
 
-## Day 6 Result
+## Summary
 
 ✅ Authentication vs authorization
 ✅ BOLA

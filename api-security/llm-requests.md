@@ -1,6 +1,6 @@
-# Day 2 - AI Security
+# HTTP, JSON and LLM requests
 
-Today I learned how an AI application communicates with an LLM.
+I learned how an AI application communicates with an LLM.
 
 I focused on:
 
@@ -240,7 +240,7 @@ Test the attack again after applying the fix.
 
 ## 9. AI Application Security Flow
 
-The main architecture I understood today is:
+The main architecture I understood is:
 
 ```text
 User
@@ -268,7 +268,7 @@ I need to look at the **whole application**.
 
 ---
 
-## What I Learned Today
+## What I Learned
 
 The main thing I learned is that an LLM is only one part of an AI application.
 

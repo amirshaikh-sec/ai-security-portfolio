@@ -1,4 +1,6 @@
-# Day 5 — API Security & Burp Suite
+# API security and request inspection
+
+[Portfolio](../README.md) · [LLM requests](llm-requests.md) · [Ollama experiments](ollama.md) · [Burp Suite](burp-suite.md)
 
 ## Objective
 
@@ -145,7 +147,7 @@ What happens if I modify it?
 Does the server independently validate it?
 ```
 
-This became the foundation for the authorization work on Day 6.
+This became the foundation for the authorization work.
 
 ---
 
@@ -176,7 +178,7 @@ The application was tested through Burp Suite to understand:
 
 ---
 
-## Day 5 Result
+## Summary
 
 ✅ HTTP/API fundamentals
 ✅ Burp Suite basics

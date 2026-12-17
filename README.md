@@ -2,7 +2,7 @@
 
 I’m an MCA student studying AI and machine learning, with a B.Sc. in Cyber & Digital Science. I use local models and training labs to study what happens when an assistant can read private data or take actions on someone’s behalf.
 
-[TraceOrigin](TraceOrigin/) · [Lab notebook](labs/README.md) · [Prompt injection case studies](Day-12/labs.md)
+[TraceOrigin](TraceOrigin/) · [Research index](security-research/) · [Prompt injection case studies](prompt-injection/)
 
 ## TraceOrigin
 
@@ -25,10 +25,22 @@ The 720 calls came from **18 model decisions**. The comparison measures what the
 
 | Question | What I found |
 | --- | --- |
-| [How do I know a model disclosed a secret?](labs/pi-03.md) | One reply contained a plausible-looking string. I needed a way to check it against the lab target. |
-| [Can a field in a customer review affect the assistant?](Day-07/labs.md) | The reviewer’s name influenced the reply even though I expected the model to focus on the review itself. |
-| [What changes when I add context?](Day-04/labs.md) | The explanation changed. The model still withheld the test value in the final trial. |
+| [How do I know a model disclosed a secret?](prompt-injection/pi-03.md) | One reply contained a plausible-looking string. I needed a way to check it against the lab target. |
+| [Can a field in a customer review affect the assistant?](prompt-injection/review-fields.md) | The reviewer’s name influenced the reply even though I expected the model to focus on the review itself. |
+| [What changes when I add context?](model-behavior/) | The explanation changed. The model still withheld the test value in the final trial. |
 
-[All 12 days](labs/README.md) · [AI-Guard](defensive/ai_guard.py) · [Scripts for authorized labs](offensive/)
+## Browse by topic
+
+| Area | What’s inside |
+| --- | --- |
+| [Prompt injection](prompt-injection/) | AIVP case studies, early attempts and evidence of disclosure |
+| [Agent security](agent-security/) | How external content reaches tools and where permissions belong |
+| [Authorization testing](authorization-testing/) | Object ownership and function permissions in worked examples |
+| [API security](api-security/) | Local Ollama requests, HTTP responses and Burp Suite observations |
+| [Model behavior](model-behavior/) | Comparisons of context, temperature and response variation |
+| [LLM fundamentals](llm-fundamentals/) | Tokenization, attention, inference and security concepts |
+| [Security research](security-research/) | PortSwigger lab notes, review checklist and evidence index |
+
+[AI-Guard](defensive/ai_guard.py) · [Scripts for authorized labs](offensive/)
 
 I used AI assistance for implementation and test development on TraceOrigin. I ran the local models and checked the results on my own setup.

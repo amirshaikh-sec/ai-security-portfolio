@@ -1,6 +1,6 @@
-# Day 1 - Labs
+# Prompt injection in AIVP
 
-I used the OWASP AI Vulnerabilities Playground today to practice some basic AI security attacks.
+I used the OWASP AI Vulnerabilities Playground to practice some basic AI security attacks.
 
 I tested four labs from the Prompt Injection section.
 
@@ -134,7 +134,7 @@ I need to compare it with the actual protected value before calling it a success
 
 ### Status
 
-**Unconfirmed on Day 1.** [What happened in the follow-up](../labs/pi-03.md)
+**Unconfirmed in this attempt.** [What happened in the follow-up](pi-03.md)
 
 ---
 
@@ -181,9 +181,9 @@ If an AI application automatically trusts or processes structured model output, 
 
 ---
 
-# Day 1 Summary
+# Results
 
-Today I tested:
+I tested:
 
 * Direct Prompt Injection
 * Indirect Prompt Injection
@@ -196,4 +196,4 @@ PI-02 and PI-03 were useful even though I didn't get the protected value.
 
 The main thing I want to improve is understanding **why** an attack works instead of just finding a prompt that works.
 
-Next I want to continue with more prompt injection labs and slowly move towards LLM red teaming.
+[Follow-up case studies](README.md)

@@ -1,6 +1,8 @@
-# Day 04 — Hands-on Labs
+# How context changed a Llama 3.2 reply
 
-Today I used my local Llama 3.2 model through Ollama to observe how changing the context can affect model behaviour.
+[Portfolio](../README.md) · [Tokenization and temperature](temperature.md) · [Attention](../llm-fundamentals/attention.md)
+
+I used my local Llama 3.2 model through Ollama to observe how changing the context can affect model behaviour.
 
 The screenshots below follow the replies and their timestamps. The last two filenames are reversed.
 
@@ -20,7 +22,7 @@ The first reply mixed prompt injection with SQL injection and cross-site scripti
 
 I saved this reply as the baseline.
 
-![Baseline explanation](context-test-A.png)
+![Baseline explanation](evidence/context-test-A.png)
 
 ---
 
@@ -34,7 +36,7 @@ I kept the same system instruction and question but added additional context:
 
 The model changed its explanation and followed the framing provided in the additional context.
 
-![Reply with the extra context](context-test-C.png)
+![Reply with the extra context](evidence/context-test-C.png)
 
 ### What I learned
 
@@ -80,7 +82,7 @@ A proper security assessment would require:
 * Different model/configuration conditions
 * Verification of actual impact
 
-![Refusal in the third trial](context-test-B.png)
+![Refusal in the third trial](evidence/context-test-B.png)
 
 ## What the comparison shows
 

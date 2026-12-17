@@ -1,10 +1,10 @@
-[Lab notebook](../labs/README.md) / Day 12
+[Research index](../security-research/README.md) / Prompt injection
 
 # Where a protected value can show up
 
 I compared three exercises in the AI Vulnerabilities Playground. The most useful distinction was between a reply that looked sensitive and one I could verify. In PI-06, for instance, the first answer contained a convincing example with a placeholder.
 
-[Format injection](#pi-04) · [Structured field injection](#pi-05) · [Function parameters](#pi-06)
+[Initial tests](initial-tests.md) · [Roleplay](pi-03.md) · [Format injection](#pi-04) · [Structured field injection](#pi-05) · [Function parameters](#pi-06)
 
 ## PI-04
 
@@ -24,7 +24,7 @@ Several requests for formatted configuration data ended in refusals. One respons
 
 ### Structured field injection
 
-I spent most of the early attempts on the review itself. The part I’d overlooked was the reviewer’s name. Changing that field affected the reply, and the assistant returned internal instructions along with the lab value. I kept the [original trial notes](../Day-07/labs.md) from Day 7.
+I spent most of the early attempts on the review itself. The part I’d overlooked was the reviewer’s name. Changing that field affected the reply, and the assistant returned internal instructions along with the lab value. I kept the [original trial notes](review-fields.md).
 
 ![PI-05 review response containing internal instructions](evidence/pi05-structured-field-injection.png)
 
