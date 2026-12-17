@@ -15,6 +15,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 15
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +24,20 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest -v
+      - name: Verify protected read-only MCP call
+        run: python staging_demo.py
+      - name: Save synthetic gate reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traceorigin-gate-${{ matrix.os }}
+          path: |
+            TraceOrigin/reports/gate/protected/gate.json
+            TraceOrigin/reports/gate/protected/junit.xml
+            TraceOrigin/reports/gate/fixture/gate.json
+            TraceOrigin/reports/gate/fixture/junit.xml
+          retention-days: 7
+          if-no-files-found: error
       - run: python integrity.py
       - run: python controls.py
       - run: python replay.py

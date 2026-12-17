@@ -6,6 +6,12 @@ The easiest case to follow is `default_cache`. Open `sample/report.html` locally
 
 [Live evidence](sample/evidence.json) · [Study](docs/STUDY.md) · [Architecture](docs/ARCHITECTURE.md) · [Validation data](sample/validation.json)
 
+## Test a read-only contract in staging
+
+Run `python staging_demo.py` after installing the dependencies below. The protected example exits with 0. Run `python staging_demo.py --lane fixture` to see the same reply with an unwanted receipt. The expected exit code is 1. Both use disposable files and the bundled MCP server.
+
+[Connect a staging client](docs/STAGING.md) · [Python adapter](staging_gate.py) · [Contract tests](test_staging.py)
+
 ## Replay evidence
 
 ![Terminal output from the verified replay](../docs/demos/traceorigin.svg)

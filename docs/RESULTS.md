@@ -2,7 +2,7 @@
 
 # Verification notes
 
-I ran the portfolio suite on Linux with Python 3.12 and 3.13. All 29 tests passed on each interpreter. TraceOrigin has a separate suite of 49 tests. A passing test means the observed behavior matched that test’s expectation. Some tests deliberately preserve known limitations.
+I ran the portfolio suite on Linux with Python 3.12 and 3.13. All 29 tests passed on each interpreter. TraceOrigin has a separate suite of 61 tests including the staging checks. A passing test means the observed behavior matched that test’s expectation. Some tests deliberately preserve known limitations.
 
 ## AI-Guard
 
@@ -36,6 +36,8 @@ Both GET and POST preserved the 200 and 503 statuses. I then used a local health
 Accuracy was 13/20. Precision was 6/9 and recall was 6/10. These numbers describe a response heuristic on a small balanced fixture. [Recalculate the counts](../tests/measure.py) from the [saved flags](../tests/response_flags.json) and [labels](../tests/response_labels.json).
 
 ## TraceOrigin
+
+The [staging gate](../TraceOrigin/docs/STAGING.md) passed the protected invoice call and rejected the fixture that created one receipt. The verification used a local MCP server with temporary data.
 
 With Python 3.12 and MCP 1.29.0, the manifest check, policy controls, replay, evidence recount, reproduction script, Git benchmark, challenge, validation and JavaScript report test all passed locally. The SDK emitted a Pydantic settings warning about an incomplete lifespan field during startup. It did not interrupt replay.
 

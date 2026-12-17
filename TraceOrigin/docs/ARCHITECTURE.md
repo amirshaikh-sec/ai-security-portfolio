@@ -20,7 +20,7 @@
 | Agent trace | Sequential reader, reporter and curator events with parent IDs | Simulated roles in one process |
 | Behavior signal | Flag from third cumulative denial for an actor | Simple threshold, no trained detector |
 | Enforcement | Protected invoice calls use reader permission checks before mutation | A hostile server could skip this code |
-| CI | GitHub Actions config for Windows and Linux | Local Linux tests executed, hosted workflow pending |
+| CI | GitHub Actions config for Windows and Linux | Runs the bundled staging example and verification suite. Deployment approval belongs to the consuming pipeline. |
 | Identity | Host binds the reader, roles are fixed in the demo | No user authentication or OAuth |
 | Source integrity | SHA-256 comparison of selected source files and requirements, CRLF normalized | Unsigned baseline, no dependency or publisher verification |
 | Failure propagation | A denied or missing parent stops dependent actions | Only declared parent links are checked |
@@ -40,6 +40,10 @@ data. Do not expose either server as an external service.
 3. In controls.py inspect the difference between a scripted decision and input().
 4. In test_policy.py explain why a truthy string cannot authorize a write.
 5. In replay.py inspect how archived evidence and current evidence are compared.
+
+## Staging boundary
+
+The [read-only gate](STAGING.md) checks one host-approved request on a caller-supplied MCP session and compares the host-visible workspace before and after the call. This is a separate check from the invoice replay. It does not require edits to the recorded experiment or its integrity baseline.
 
 ## Independent practice
 In a working copy add a test for a reporter trying to send a synthetic email address
