@@ -23,3 +23,7 @@ fuzzer_results_*.sarif
 # OS
 .DS_Store
 Thumbs.db
+
+# Local tool reports
+agent_spy_results.sarif
+fuzzer_results.json

