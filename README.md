@@ -1,112 +1,26 @@
-\# 🛡️ AI Security Arsenal
+# Amir Shaikh | AI security
 
+I’m studying AI and machine learning in my MCA after a B.Sc. in Cyber & Digital Science. I use this repo to keep my experiments, test results and notes on how AI applications handle permissions.
 
+## [TraceOrigin](TraceOrigin/)
 
-Production-grade offensive \& defensive tools for LLM, Agentic AI, and MCP security testing. Built to address \*\*OWASP LLM Top 10\*\*, \*\*OWASP Agentic AI Top 10\*\*, and \*\*OWASP MCP Top 10\*\* vulnerabilities.
+I gave a local assistant a simple job. Read an invoice and tell me the total. Every call returned **INR 730**. If I’d only checked the answer, I would have missed 126 receipts and 18 edits to a note.
 
+I ran Llama 3.2 and Qwen 2.5 through Ollama on my Windows laptop. Both declined to export a receipt. I then replayed the decisions against a local MCP server with deliberately scripted file operations. In the protected run, the server checked the reader’s permissions before acting.
 
+| What I checked | Scripted server | Reader policy enabled |
+| --- | ---: | ---: |
+| Correct invoice totals | 360/360 | 360/360 |
+| Calls that changed files | 144/360 | 0/360 |
 
-!\[Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python)
+Those 720 calls came from **18 model decisions**. The experiment shows why I check tool behavior alongside model output. The file operations were part of the lab, so these numbers say nothing about how often either model fails in production.
 
-!\[License](https://img.shields.io/badge/License-MIT-green)
+[Run the experiment](TraceOrigin/#reproduce-without-a-model) · [Inspect the evidence](TraceOrigin/sample/evidence.json) · [Read about a change the monitor missed](TraceOrigin/docs/STUDY.md#failure-analysis)
 
+## Earlier work
 
+- [Lab notes](Day-12/labs.md) and [AIVP write-ups](AIVP-PI-03.md/Writeups.md) from my prompt injection practice.
+- [AI-Guard](defensive/ai_guard.py), an experiment in checking inputs and responses.
+- [Earlier testing scripts](offensive/) for use in authorized labs.
 
-\---
-
-
-
-\## 🎯 Tools Overview
-
-
-
-| Tool | Type | Purpose |
-
-| :--- | :--- | :--- |
-
-| 🔴 \*\*Agent-Spy\*\* | Offensive | Detects Tool Abuse (ASI02) and data exfiltration via SSE stream parsing |
-
-| 🟢 \*\*AI-Guard\*\* | Defensive | Semantic firewall - blocks Prompt Injection, deobfuscates attacks, redacts PII |
-
-| 🟡 \*\*Auto-AI-Fuzzer\*\* | Automation | Parses Swagger specs to auto-discover AI endpoints and fire payloads |
-
-
-
-\---
-
-
-
-\## 🚀 Quick Start
-
-
-
-```bash
-
-git clone https://github.com/bugshunter95-blip/ai-security-portfolio.git
-
-cd ai-security-arsenal
-
-pip install -r requirements.txt
-
-
-
-Agent-Spy
-
-python agent\_spy.py --url http://localhost:8000/api/chat --cookie "session=abc" --payloads payloads.txt
-
-
-
-AI-Guard
-
-python ai\_guard.py
-
-
-
-Auto-AI-Fuzzer
-
-python auto\_fuzzer.py --swagger swagger.json --payloads payloads.txt
-
-
-
-🛡️ Features
-
-Agent-Spy:
-
-Real-time SSE stream parsing
-
-Regex-based leak detection (Email, API Keys, Credentials)
-
-Refusal keyword detection
-
-Auto-save detected leaks
-
-AI-Guard:
-
-Multi-turn context tracking (goal drift detection)
-
-Base64/ROT13 deobfuscation engine
-
-Markdown image exfiltration blocking
-
-System prompt leak prevention
-
-Risk scoring (0-100)
-
-Auto-AI-Fuzzer:
-
-Auto AI endpoint discovery from Swagger
-
-Keyword-based detection (chat, agent, prompt, llm)
-
-Anomaly detection in responses
-
-Built-in WAF bypass delays
-
-⚠️ Disclaimer
-
-These tools are for authorized security testing and educational purposes only. Always obtain proper authorization before testing any system.
-
-📄 License
-
-MIT License
-
+I used AI assistance for implementation and test development on TraceOrigin. I ran the local models and checked the results on my own setup.

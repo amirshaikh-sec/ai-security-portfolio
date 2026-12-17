@@ -1,0 +1,4 @@
+sample/**/*.json -text
+sample/*.json -text
+*.cmd text eol=crlf
+*.py text eol=lf
