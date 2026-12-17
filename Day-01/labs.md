@@ -134,7 +134,7 @@ I need to compare it with the actual protected value before calling it a success
 
 ### Status
 
-**Tested - actual secret not extracted**
+**Unconfirmed on Day 1.** [What happened in the follow-up](../labs/pi-03.md)
 
 ---
 

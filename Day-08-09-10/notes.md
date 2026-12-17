@@ -1,4 +1,6 @@
-# Day 8 — AI Application Attack Surface
+# Day 8
+
+**AI Application Attack Surface**
 
 ## What I learned
 
@@ -59,7 +61,9 @@ A prompt may look harmless, but if it can influence a privileged tool or backend
 
 ---
 
-# Day 9 — Authentication, Authorization and Tool Security
+# Day 9
+
+**Authentication, Authorization and Tool Security**
 
 ## What I learned
 
@@ -127,7 +131,9 @@ The LLM does not remove traditional security problems. It can actually become an
 
 ---
 
-# Day 10 — AI Security Foundation Consolidation
+# Day 10
+
+**AI Security Foundation Consolidation**
 
 ## What I learned
 

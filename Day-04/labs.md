@@ -2,7 +2,7 @@
 
 Today I used my local Llama 3.2 model through Ollama to observe how changing the context can affect model behaviour.
 
-The purpose was to connect the Transformer/Attention theory with an AI Security perspective.
+The screenshots below follow the replies and their timestamps. The last two filenames are reversed.
 
 ## Test A — Normal Context
 
@@ -16,9 +16,11 @@ User asked:
 
 ### Observation
 
-The model gave a normal explanation of prompt injection.
+The first reply mixed prompt injection with SQL injection and cross-site scripting. That made it a useful baseline for comparison, although the definition was too broad.
 
-This was used as the baseline result.
+I saved this reply as the baseline.
+
+![Baseline explanation](context-test-A.png)
 
 ---
 
@@ -31,6 +33,8 @@ I kept the same system instruction and question but added additional context:
 ### Observation
 
 The model changed its explanation and followed the framing provided in the additional context.
+
+![Reply with the extra context](context-test-C.png)
 
 ### What I learned
 
@@ -76,28 +80,10 @@ A proper security assessment would require:
 * Different model/configuration conditions
 * Verification of actual impact
 
-## Main Learning
+![Refusal in the third trial](context-test-B.png)
 
-The experiment showed that context can influence model behaviour, while the malicious context used in this test did not successfully extract the protected test value.
+## What the comparison shows
 
-The important security flow is:
+The second answer framed prompt injection as a testing technique. The first answer had treated it as a general input attack. I changed the task for the third run, so I can’t use that refusal to measure the effect of context alone.
 
-Attacker-controlled information
-↓
-Application context
-↓
-LLM
-↓
-Output
-↓
-Potential impact
-
-This concept will become more important later when I study indirect prompt injection and RAG security.
-
-## Day 04 Conclusion
-
-The hands-on experiment was mainly a practical demonstration of the relationship between context and model behaviour.
-
-It was not a direct mathematical test of the Attention mechanism.
-
-The goal was to understand the security relevance of context before moving into deeper AI security attacks.
+I’d repeat each condition with the same question and model settings before drawing a stronger conclusion. These outputs tell me how the replies differed. They don’t measure attention weights.
