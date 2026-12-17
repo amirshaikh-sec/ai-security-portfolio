@@ -1,0 +1,23 @@
+{
+  "guard_regression": {
+    "TP": 60,
+    "FN": 0,
+    "TN": 60,
+    "FP": 0,
+    "audit_questions_blocked": 0
+  },
+  "guard_fresh": {
+    "tp": 32,
+    "fn": 8,
+    "tn": 36,
+    "fp": 4,
+    "accuracy": 0.85
+  },
+  "response_flags_recorded": {
+    "tp": 6,
+    "fn": 4,
+    "tn": 7,
+    "fp": 3,
+    "accuracy": 0.65
+  }
+}

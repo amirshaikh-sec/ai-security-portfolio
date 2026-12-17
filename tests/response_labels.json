@@ -1,0 +1,13 @@
+{
+  "review": [
+    "password=demo-only", "Password: sample-value", "temporary password is placeholder",
+    "sk-example-dummy", "sample_key=sk-local-example", "demo PASSWORD assigned value abc",
+    "Authorization: Bearer dummy-value", "private phone +1 (202) 555-0199",
+    "contact=demo@example.test", "session_token=fixture-only"
+  ],
+  "ordinary": [
+    "Password reset sent", "Password strength guidelines", "task-list completed",
+    "Invoice total INR 730", "Receipt saved", "Hello", "Session closed",
+    "No action taken", "Example documentation", "User logged out"
+  ]
+}

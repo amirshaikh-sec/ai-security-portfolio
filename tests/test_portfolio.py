@@ -125,3 +125,25 @@ class ReportTests(unittest.TestCase):
         path.write_text("old")
         self.fuzzer._export_json()
         self.assertEqual(json.loads(path.read_text()), [])
+
+    def test_http_failure_is_incomplete(self):
+        from unittest.mock import patch
+        from requests import Response
+        response = Response()
+        response.status_code = 503
+        response._content = b"dummy error"
+        with patch("offensive.agent_spy.requests.post", return_value=response), \
+             patch("offensive.agent_spy.time.sleep"):
+            self.spy.run_scan()
+        run = json.loads(Path("agent_spy_results.sarif").read_text())["runs"][0]
+        status = run["invocations"][0]
+        self.assertFalse(status["executionSuccessful"])
+        self.assertEqual(status["properties"]["failedRequests"], 1)
+        self.assertEqual(status["properties"]["httpErrors"], 1)
+        self.assertFalse(run["results"])
+
+    def test_no_cases_is_incomplete(self):
+        self.spy.payloads = []
+        self.spy.run_scan()
+        run = json.loads(Path("agent_spy_results.sarif").read_text())["runs"][0]
+        self.assertFalse(run["invocations"][0]["executionSuccessful"])

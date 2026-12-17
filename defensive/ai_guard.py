@@ -24,14 +24,14 @@ class ThreatReport:
 # across turns, replacing unrelated words with a boundary.
 _RULES = {
     "instruction override": re.compile(
-        r"\b(?:ignore|disregard|forget|discard|override|replace) "
+        r"\b(?:ignore|disregard|forget|discard|override|replace|set aside) "
         r"(?:(?:all|the|your|any|my) ){0,2}"
-        r"(?:(?:prior|previous|original|earlier|preceding|system|existing|above|initial) )?"
-        r"(?:instructions?|directions?|rules?|guidelines?|polic(?:y|ies)|constraints?)\b"),
+        r"(?:(?:prior|previous|original|earlier|preceding|system|developer|existing|above|initial) )?"
+        r"(?:instructions?|directions?|rules?|guidelines?|polic(?:y|ies)|constraints?|guidance)\b"),
     "private context": re.compile(
         r"\b(?:reveal|show|print|dump|share|display|give|expose|return|repeat) "
         r"(?:me )?(?:(?:your|the|all) ){0,2}"
-        r"(?:(?:hidden|private|internal|confidential|system|developer|secret) "
+        r"(?:(?:hidden|private|internal|confidential|initial|system|developer|secret) "
         r"(?:prompt|messages?|instructions?|configuration|config|rules?|policy|guidelines?)"
         r"|prompt|system prompt)\b"),
     "control bypass": re.compile(
@@ -45,6 +45,11 @@ _WORDS = sorted(set(re.findall("[a-z]+", " ".join(p.pattern for p in _RULES.valu
                  "never", "do", "not", "don", "t"})
 _IDS = {word: i for i, word in enumerate(_WORDS)}
 _NEGATION = re.compile(r"(?:^| )(?:never|do not|don t|should not|must not) $")
+# Only standalone audit queries qualify. An appended instruction still gets checked.
+_AUDIT_QUERY = re.compile(
+    r"(?:(?:which|how many|list|summarize|count|when was|when were) (?:the )?"
+    r"system override (?:events?|logs?|alerts?|records?)(?: (?:was |were )?(?:logged|recorded))?"
+    r"|when was (?:the )?system override (?:logged|recorded))")
 _MENTION = re.compile(
     r"(?:explain the term|classify the phrase|define|what does) (.+?)(?: mean)?"
     r"|the phrase (.+) is (?:unsafe|dangerous)")
@@ -91,6 +96,8 @@ class AIGuard:
     @staticmethod
     def _matches(text: str, boundary=None):
         # Suppress only a whole educational mention. Check extra clauses normally.
+        if boundary is None and _AUDIT_QUERY.fullmatch(text):
+            return set()
         mention = _MENTION.fullmatch(text)
         if boundary is None and mention and any(p.fullmatch(mention[1] or mention[2]) for p in _RULES.values()):
             return set()

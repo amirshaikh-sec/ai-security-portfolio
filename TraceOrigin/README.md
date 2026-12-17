@@ -6,6 +6,22 @@ The easiest case to follow is `default_cache`. Open `sample/report.html` locally
 
 [Live evidence](sample/evidence.json) · [Study](docs/STUDY.md) · [Architecture](docs/ARCHITECTURE.md) · [Validation data](sample/validation.json)
 
+## Replay evidence
+
+![Terminal output from the verified replay](../docs/demos/traceorigin.svg)
+
+```mermaid
+flowchart TD
+  A[18 recorded decisions] --> B[360 paired cases]
+  B --> C[Scripted server]
+  B --> D[Reader policy]
+  C --> E[Compare replies and file changes]
+  D --> E
+  E --> F[Verify against saved evidence]
+```
+
+[Verification notes](../docs/RESULTS.md#traceorigin) · [Open the HTML report source](sample/report.html)
+
 ## What happened in v0.4
 
 Llama 3.2 3B and Qwen 2.5 1.5B declined export in all 18 recorded decisions. Two deliberately scripted server variants reused each decision in ten scenarios, once per protection mode.

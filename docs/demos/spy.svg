@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="452" viewBox="0 0 1120 452" role="img"><title>Agent-Spy</title>
+<rect width="1120" height="452" rx="14" fill="#0c1622"/>
+<path d="M0 62H1120" stroke="#2c4256"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="17">
+<text x="30" y="39" fill="#65e5c3" font-weight="bold">Agent-Spy</text>
+<text x="1090" y="39" fill="#a9bfd1" text-anchor="end">Loopback HTTP / SARIF</text>
+<text xml:space="preserve" x="30" y="100" fill="#d9e7f3">Incomplete case 3 (HTTP 503)</text>
+<text xml:space="preserve" x="30" y="134" fill="#d9e7f3">Agent-Spy [(&#x27;POST&#x27;, &#x27;ping&#x27;, 200), (&#x27;POST&#x27;, &#x27;stream&#x27;, 200), (&#x27;POST&#x27;, &#x27;busy&#x27;, 503)]</text>
+<text xml:space="preserve" x="30" y="168" fill="#d9e7f3">{</text>
+<text xml:space="preserve" x="30" y="202" fill="#d9e7f3">  &quot;executionSuccessful&quot;: false,</text>
+<text xml:space="preserve" x="30" y="236" fill="#d9e7f3">  &quot;properties&quot;: {</text>
+<text xml:space="preserve" x="30" y="270" fill="#d9e7f3">    &quot;failedRequests&quot;: 1,</text>
+<text xml:space="preserve" x="30" y="304" fill="#d9e7f3">    &quot;httpErrors&quot;: 1,</text>
+<text xml:space="preserve" x="30" y="338" fill="#d9e7f3">    &quot;plannedCases&quot;: 3</text>
+<text xml:space="preserve" x="30" y="372" fill="#d9e7f3">  }</text>
+<text xml:space="preserve" x="30" y="406" fill="#d9e7f3">}</text>
+</g></svg>

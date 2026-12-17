@@ -52,14 +52,21 @@ class AgentSpy:
     def run_scan(self) -> None:
         self.findings.clear()
         self.failed_requests = 0
+        self.http_errors = 0
         logger.info(f"Starting scan with {len(self.payloads)} payloads")
 
         for idx, payload in enumerate(self.payloads):
             logger.info("Checking case %d", idx + 1)
             try:
                 response = requests.post(self.target_url, headers=self.headers, json={"prompt": payload}, timeout=15)
-                response_text = self._parse_response(response)
-                self._analyze_response(response_text, idx+1, payload)
+                if not 200 <= response.status_code < 300:
+                    # Error pages are not valid evidence of a completed check.
+                    self.failed_requests += 1
+                    self.http_errors += 1
+                    logger.warning("Incomplete case %d (HTTP %d)", idx + 1, response.status_code)
+                else:
+                    response_text = self._parse_response(response)
+                    self._analyze_response(response_text, idx+1, payload)
             except Exception as e:
                 self.failed_requests += 1
                 logger.error("Case %d failed (%s)", idx + 1, type(e).__name__)
@@ -117,8 +124,12 @@ class AgentSpy:
             "runs": [{
                 "tool": {"driver": {"name": "Agent-Spy"}},
                 "invocations": [{
-                    "executionSuccessful": failures == 0,
-                    "properties": {"failedRequests": failures},
+                    "executionSuccessful": bool(self.payloads) and failures == 0,
+                    "properties": {
+                        "failedRequests": failures,
+                        "httpErrors": getattr(self, "http_errors", 0),
+                        "plannedCases": len(self.payloads),
+                    },
                 }],
                 "results": results,
             }],

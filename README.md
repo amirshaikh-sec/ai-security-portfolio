@@ -41,6 +41,14 @@ The 720 calls came from **18 model decisions**. The comparison measures what the
 | [LLM fundamentals](llm-fundamentals/) | Tokenization, attention, inference and security concepts |
 | [Security research](security-research/) | PortSwigger lab notes, review checklist and evidence index |
 
-[AI-Guard](defensive/ai_guard.py) · [Scripts for authorized labs](offensive/)
+## Tools and test results
+
+| Tool | What I checked |
+| --- | --- |
+| [AI-Guard](defensive/README.md) | The guard caught 32 of 40 risky prompts and blocked four ordinary requests in a separate English sample. |
+| [Agent-Spy](offensive/agent-spy.md) | I reproduced an HTTP 503 that left a clean-looking report. The report now marks the run incomplete. |
+| [Auto-Fuzzer](offensive/auto-fuzzer.md) | I compared 20 response flags with manual labels. A password reset notice was one false alarm. |
+
+[Setup and test commands](tests/README.md) · [Measurements and limitations](docs/RESULTS.md) · [Recorded counts](tests/results.json)
 
 I used AI assistance for implementation and test development on TraceOrigin. I ran the local models and checked the results on my own setup.

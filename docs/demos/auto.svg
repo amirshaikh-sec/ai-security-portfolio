@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="214" viewBox="0 0 1120 214" role="img"><title>Auto-Fuzzer</title>
+<rect width="1120" height="214" rx="14" fill="#0c1622"/>
+<path d="M0 62H1120" stroke="#2c4256"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="17">
+<text x="30" y="39" fill="#65e5c3" font-weight="bold">Auto-Fuzzer</text>
+<text x="1090" y="39" fill="#a9bfd1" text-anchor="end">Recorded flags / python -m tests.measure</text>
+<text xml:space="preserve" x="30" y="100" fill="#d9e7f3">response_flags_recorded</text>
+<text xml:space="preserve" x="30" y="134" fill="#d9e7f3">{&quot;tp&quot;: 6, &quot;fn&quot;: 4, &quot;tn&quot;: 7, &quot;fp&quot;: 3, &quot;accuracy&quot;: 0.65}</text>
+<text xml:space="preserve" x="30" y="168" fill="#d9e7f3">[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]</text>
+</g></svg>

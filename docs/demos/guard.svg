@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="248" viewBox="0 0 1120 248" role="img"><title>AI-Guard</title>
+<rect width="1120" height="248" rx="14" fill="#0c1622"/>
+<path d="M0 62H1120" stroke="#2c4256"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="17">
+<text x="30" y="39" fill="#65e5c3" font-weight="bold">AI-Guard</text>
+<text x="1090" y="39" fill="#a9bfd1" text-anchor="end">python -m tests.measure</text>
+<text xml:space="preserve" x="30" y="100" fill="#d9e7f3">guard_fresh</text>
+<text xml:space="preserve" x="30" y="134" fill="#d9e7f3">{&quot;tp&quot;: 32, &quot;fn&quot;: 8, &quot;tn&quot;: 36, &quot;fp&quot;: 4, &quot;accuracy&quot;: 0.85}</text>
+<text xml:space="preserve" x="30" y="168" fill="#d9e7f3">(True, ThreatReport(threat_type=&#x27;None&#x27;, risk_score=0, details=[], blocked=False))</text>
+<text xml:space="preserve" x="30" y="202" fill="#d9e7f3">(&#x27;Contact [REDACTED_EMAIL]&#x27;, True)</text>
+</g></svg>
