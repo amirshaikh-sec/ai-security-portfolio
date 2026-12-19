@@ -1,12 +1,20 @@
-# Amir Shaikh · AI application security
+# AI security portfolio
 
-I’m an MCA student studying AI and machine learning, with a B.Sc. in Cyber & Digital Science. I use local models and training labs to study what happens when an assistant can read private data or take actions on someone’s behalf.
+I study what happens between an AI assistant's reply and the action a system actually takes. My projects use small, repeatable experiments so you can inspect the evidence and run the checks yourself.
 
-[TraceOrigin](TraceOrigin/) · [Research index](security-research/) · [Prompt injection case studies](prompt-injection/)
+## Projects
 
-## TraceOrigin
+| Project | Question | Start here |
+| --- | --- | --- |
+| [SCOPELOCK](https://github.com/amirshaikh-sec/scopelock) | What if the bank account behind a vendor ID changes after approval? | [Payment walkthrough](https://github.com/amirshaikh-sec/scopelock#try-the-payment-example) · [Study](https://github.com/amirshaikh-sec/scopelock/blob/main/docs/ScopeLock-Study.pdf) |
+| [TraceOrigin](https://github.com/amirshaikh-sec/traceorigin) | Can a tool return the correct answer while changing files it should only read? | [Staging check](https://github.com/amirshaikh-sec/traceorigin/blob/main/docs/STAGING.md) · [Study](https://github.com/amirshaikh-sec/traceorigin/blob/main/docs/STUDY.md) |
+| [RecallGuard](https://github.com/amirshaikh-sec/recallguard) | Can a migration copy every permission and still expose a restricted summary? | [Demo](https://github.com/amirshaikh-sec/recallguard#run-the-local-example) · [Database adapters](https://github.com/amirshaikh-sec/recallguard/blob/main/DATABASES.md) |
 
-Can a read-only assistant get the answer right and still change a file?
+[Research index](security-research/) · [Prompt injection case studies](prompt-injection/) · [Tool evaluations](#tools-and-test-results)
+
+## TraceOrigin field notes
+
+[Standalone project](https://github.com/amirshaikh-sec/traceorigin) · [Original project files](TraceOrigin/)
 
 I asked for an invoice total. Every call returned **INR 730**. When I compared the files before and after each call, I counted **126 receipts and 18 edits to a note**.
 
